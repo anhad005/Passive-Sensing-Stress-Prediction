@@ -1,0 +1,53 @@
+# Model hyperparameters for BRF-TED
+# All seeds are fixed for reproducibility
+
+global:
+  seed: 42
+  n_jobs: -1
+
+xgboost:
+  n_estimators: 300
+  max_depth: 5
+  learning_rate: 0.05
+  subsample: 0.8
+  colsample_bytree: 0.8
+  eval_metric: "mlogloss"
+  random_state: 42
+  n_jobs: -1
+  tree_method: "hist"
+
+lightgbm:
+  n_estimators: 300
+  max_depth: 5
+  learning_rate: 0.05
+  num_leaves: 31
+  subsample: 0.8
+  colsample_bytree: 0.8
+  random_state: 42
+  n_jobs: -1
+  verbose: -1
+
+catboost:
+  iterations: 300
+  depth: 5
+  learning_rate: 0.05
+  random_seed: 42
+  verbose: 0
+  thread_count: -1
+
+random_forest:
+  n_estimators: 300
+  max_depth: null
+  min_samples_leaf: 2
+  n_jobs: -1
+  random_state: 42
+
+# Used only for Borda feature selection (not as a final model)
+random_forest_selection:
+  n_estimators: 80
+  n_jobs: -1
+  random_state: 42
+
+feature_selection:
+  method: "borda"          # Rank fusion: mutual_info + rf_importance
+  top_k: 100               # Number of top features to retain per fold

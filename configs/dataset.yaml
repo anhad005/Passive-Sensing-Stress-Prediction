@@ -1,0 +1,37 @@
+# Dataset configuration for BRF-TED
+dataset:
+  name: StudentLife
+  version: "1.0"
+  url: "https://studentlife.cs.dartmouth.edu/"
+  citation: "Wang et al., UbiComp 2014"
+
+paths:
+  raw_csv: "data/raw/studentlife_real_dataset.csv"
+  processed_dir: "data/processed/"
+  feature_matrix_dir: "data/feature_matrix/"
+
+schema:
+  id_column: "uid"
+  date_column: "date"
+  label_column: "label"
+  stress_score_column: "stress_score"
+  non_feature_columns:
+    - "uid"
+    - "date"
+    - "label"
+    - "stress_score"
+
+labels:
+  0: "Low Stress"
+  1: "Moderate Stress"
+  2: "High Stress"
+  n_classes: 3
+
+statistics:
+  n_students: 49
+  study_duration_weeks: ~10
+
+preprocessing:
+  parse_dates: ["date"]
+  sort_by: ["uid", "date"]
+  fill_missing: "forward_fill_then_zero"

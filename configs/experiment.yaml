@@ -1,0 +1,48 @@
+# Experiment configuration for BRF-TED
+evaluation:
+  protocol: "LOSO"                  # Leave-One-Subject-Out cross-validation
+  class_weighting: "balanced"       # compute_sample_weight('balanced', y)
+
+metrics:
+  - accuracy
+  - macro_f1
+  - weighted_f1
+  - precision
+  - recall
+  - kappa
+  - balanced_acc
+  - auc_ovr
+
+ablation:
+  configurations:
+    A0_Full: null
+    A1_noBRF_lag: "BRF_lag"
+    A2_noBRF_roll: "BRF_roll"
+    A3_noBRF_delta: "BRF_delta"
+    A4_noTED: "TED"
+    A5_noSWI: "SWI"
+    A6_noStability: "Stability"
+    A7_noCrossModal: "CrossModal"
+  checkpoint: "results/ablation/ablation_checkpoint.pkl"
+
+statistical_tests:
+  paired_ttest: true
+  wilcoxon: true
+  effect_size: "cohen_d"
+  alpha: 0.05
+
+output:
+  figures_dir: "results/figures/"
+  tables_dir: "results/tables/"
+  shap_dir: "results/shap/"
+  loso_dir: "results/loso/"
+  ablation_dir: "results/ablation/"
+  stat_tests_dir: "results/statistical_tests/"
+  figure_dpi: 300
+  figure_formats:
+    - "png"
+    - "pdf"
+
+reproducibility:
+  seed: 42
+  deterministic: true

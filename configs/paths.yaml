@@ -1,0 +1,22 @@
+# Centralized path configuration
+# Override with environment variables if needed
+# e.g., BRF_TED_DATA_ROOT=/my/data python scripts/train.py
+
+data:
+  root: "data/"
+  raw: "data/raw/studentlife_real_dataset.csv"
+  processed: "data/processed/studentlife_processed.csv"
+  feature_matrix: "data/feature_matrix/studentlife_engineered.csv"
+
+results:
+  root: "results/"
+  tables: "results/tables/"
+  figures: "results/figures/"
+  shap: "results/shap/"
+  loso: "results/loso/"
+  ablation: "results/ablation/"
+  statistical_tests: "results/statistical_tests/"
+
+logs:
+  root: "logs/"
+  level: "INFO"

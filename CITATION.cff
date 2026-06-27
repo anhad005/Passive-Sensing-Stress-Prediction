@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+type: software
+title: "BRF-TED: Behavioral Rhythm Fusion and Temporal Exposure Deviation for Passive Sensing Stress Prediction"
+version: "1.0.0"
+date-released: "2025-01-01"
+license: MIT
+repository-code: "https://github.com/yourusername/BRF-TED-Passive-Sensing-Stress-Prediction"
+authors:
+  - family-names: "Author"
+    given-names: "First"
+    affiliation: "[Institution Name]"
+    orcid: "https://orcid.org/0000-0000-0000-0000"
+  - family-names: "Author"
+    given-names: "Second"
+    affiliation: "[Institution Name]"
+preferred-citation:
+  type: conference-paper
+  title: "Behavioral Rhythm Fusion and Temporal Exposure Deviation for Passive Sensing Stress Prediction in University Students"
+  authors:
+    - family-names: "Author"
+      given-names: "First"
+    - family-names: "Author"
+      given-names: "Second"
+  conference:
+    name: "[Conference Name]"
+  year: 2025
+  doi: "10.xxxx/xxxxxx"
